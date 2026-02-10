@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Oishi 💛</title>
+
+<style>
+:root {
+  --pink: #ffb6c1;
+  --peach: #ffd1dc;
+  --lavender: #e6d9ff;
+  --text: #4a4a4a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--peach), var(--lavender));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.text {
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.big {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.soft {
+  font-size: 1rem;
+  opacity: 0.7;
+  margin-top: 12px;
+}
+
+/* Animations */
+@keyframes bloom {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+
+.rose {
+  animation: bloom 1s ease forwards;
+}
+
+.choco {
+  animation: bounce 1.2s infinite;
+}
+
+.kiss {
+  animation: bounce 1s infinite;
+}
+
+.teddy {
+  animation: bounce 1.4s infinite;
+}
+
+/* Heart rain */
+.heart {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: float 2s ease forwards;
+}
+
+/* Hug squeeze */
+.hug {
+  animation: hug 0.6s ease;
+}
+
+@keyframes hug {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <!-- Scene 1 -->
+  <div class="scene active">
+    <div class="text">
+      Hey <strong id="name">Oishi</strong>…<br><br>
+      ekta choto surprise ache 💕
+      <div class="soft">tap gently</div>
+    </div>
+  </div>
+
+  <!-- Scene 2 -->
+  <div class="scene">
+    <div class="big rose">🌹</div>
+    <div class="text">
+      Rose Day miss korechi, Lokkhi…<br>
+      but tumi-i amar shobcheye shundor rose 🌹
+    </div>
+  </div>
+
+  <!-- Scene 3 -->
+  <div class="scene">
+    <div class="big choco">🍫</div>
+    <div class="text">
+      Chocolate Day-o chole geche,<br>
+      but tumi amar life’r sweetness 🍫
+    </div>
+  </div>
+
+  <!-- Scene 4 -->
+  <div class="scene" id="lokkhiScene">
+    <div class="text">
+      Lokkhi 💛
+      <div class="soft">double-tap or long-press</div>
+    </div>
+  </div>
+
+  <!-- Scene 5 -->
+  <div class="scene">
+    <div class="big kiss">😘</div>
+    <div class="text">
+      Ekta virtual kiss…<br>
+      real ta pore debo 😘
+    </div>
+  </div>
+
+  <!-- Scene 6 -->
+  <div class="scene" id="hugScene">
+    <div class="big">🤗</div>
+    <div class="text">
+      Ei hug ta tight…<br>
+      because I missed you.
+    </div>
+  </div>
+
+  <!-- Scene 7 -->
+  <div class="scene" id="teddyScene">
+    <div class="big teddy">🧸</div>
+    <div class="text">
+      Happy Teddy Day, Oishi 🧸<br><br>
+      Days miss hoye geche,<br>
+      but tumi konodin miss hoyo na.<br><br>
+      Sorry, Lokkhi 💛
+      <div class="soft">long-press the teddy</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const scenes = document.querySelectorAll('.scene');
+let index = 0;
+let pressTimer;
+
+function showScene(i) {
+  scenes.forEach(s => s.classList.remove('active'));
+  scenes[i].classList.add('active');
+  if (navigator.vibrate) navigator.vibrate(20);
+}
+
+document.body.addEventListener('click', () => {
+  if (index < scenes.length - 1) {
+    index++;
+    showScene(index);
+  }
+});
+
+// Double tap on name → heart rain
+let lastTap = 0;
+document.getElementById('name').addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTap < 300) heartRain();
+  lastTap = now;
+});
+
+function heartRain() {
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '0';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+
+// Lokkhi meaning reveal
+const lokkhiScene = document.getElementById('lokkhiScene');
+lokkhiScene.addEventListener('dblclick', revealLokkhi);
+lokkhiScene.addEventListener('touchstart', () => {
+  pressTimer = setTimeout(revealLokkhi, 600);
+});
+lokkhiScene.addEventListener('touchend', () => clearTimeout(pressTimer));
+
+function revealLokkhi() {
+  lokkhiScene.querySelector('.text').innerHTML =
+    "Lokkhi mane bhalo mon, shanto, pure…<br>aar sheta tumi, Oishi 💛";
+}
+
+// Hug squeeze
+const hugScene = document.getElementById('hugScene');
+hugScene.addEventListener('click', () => {
+  hugScene.classList.add('hug');
+  setTimeout(() => hugScene.classList.remove('hug'), 600);
+});
+
+// Teddy long press secret
+const teddyScene = document.getElementById('teddyScene');
+teddyScene.addEventListener('touchstart', () => {
+  pressTimer = setTimeout(() => {
+    alert("Ami shotti try kori, Lokkhi. Tumi amar shob. 🧸💛");
+  }, 700);
+});
+teddyScene.addEventListener('touchend', () => clearTimeout(pressTimer));
+</script>
+</body>
+</html>
